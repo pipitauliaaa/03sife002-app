@@ -7,11 +7,11 @@ class MahasiswaController
     public function index()
     {
         $mahasiswa = [
-            'nim' => '1234567890',
+            'nim' => '251011619938',
             'nama' => 'Pipit Aulia',
             'prodi' => 'Sistem Informasi',
             'kampus' => 'Universitas Pamulang',
-            'email' => 'pipitaulia@gmail.com',
+            'email' => 'pipitauliaaa166@gmail.com',
             'status' => 'Aktif',
         ];
 
