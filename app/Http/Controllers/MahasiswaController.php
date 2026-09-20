@@ -12,7 +12,7 @@ class MahasiswaController
             'prodi' => 'Sistem Informasi',
             'kampus' => 'Universitas Pamulang',
             'email' => 'pipitauliaaa166@gmail.com',
-            'status' => 'Akti f',
+            'status' => 'Aktif',
         ];
 
         return view('mahasiswa', compact('mahasiswa'));
