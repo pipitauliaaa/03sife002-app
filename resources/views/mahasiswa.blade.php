@@ -19,9 +19,9 @@
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="card shadow-sm">
-                    <div class="card-header bg-white text-center py-4">
+                    <div class="card-header text-center py-4" style="background-color: #FFC2D9;">
                         <img src="{{ asset('saya.jpeg') }}" alt="profile picture" class="rounded-circle img-thumbnail shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
-                        <h5 class="card-title mb-4">Profil Mahasiswa</h5>
+                        <h5 class="card-title mb-4" style="color: white;">Profil Mahasiswa</h5>
                         <span class="badge bg-success">{{ $mahasiswa['status'] }}</span>
                     </div>
 
