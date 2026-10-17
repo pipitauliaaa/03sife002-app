@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -9,11 +10,19 @@ Route::get('/', function () {
 });
 
 Route::get('/profile', [MahasiswaController::class, 'index']);
-Route::get('/project', [projectController::class, 'index'])->name('project.index');
-Route::get('/profile/{id}', [projectController::class, 'show'])->name('project.show');
+
+Route::get('/project', [projectController::class, 'index'])
+    ->name('project.index');
+
+Route::get('/project/{id}', [projectController::class, 'show'])
+    ->name('project.show');
 
 Route::get('/about', function () {
     return view('page.about');
 });
 
-Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        return view('admin.template');
+    })->name('home');
+});
