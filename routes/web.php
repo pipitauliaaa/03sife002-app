@@ -1,9 +1,9 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
-use App\Http\Controllers\projectController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\AdminProjectController;
 
 Route::get('/', function () {
     return view('page.home');
@@ -11,18 +11,27 @@ Route::get('/', function () {
 
 Route::get('/profile', [MahasiswaController::class, 'index']);
 
-Route::get('/project', [projectController::class, 'index'])
-    ->name('project.index');
-
-Route::get('/project/{id}', [projectController::class, 'show'])
-    ->name('project.show');
+Route::get('/project', [ProjectController::class, 'index'])->name('project.index');
+Route::get('/project/{id}', [ProjectController::class, 'show'])->name('project.show');
 
 Route::get('/about', function () {
     return view('page.about');
 });
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::get('/admin/login', [App\Http\Controllers\Auth\AdminAuthController::class, 'showLoginForm'])->name('login');
+Route::post('/admin/login', [App\Http\Controllers\Auth\AdminAuthController::class, 'login'])->name('admin.login');
+Route::post('/admin/logout', [App\Http\Controllers\Auth\AdminAuthController::class, 'logout'])->name('admin.logout');
+
+// Group Admin dengan penamaan yang konsisten
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    // URL: /admin -> Name: admin.dashboard
     Route::get('/', function () {
-        return view('admin.template');
-    })->name('home');
+        return view('admin.home');
+    })->name('dashboard');
+
+    Route::resource('projects', AdminProjectController::class);
 });
+
+Route::post('/contact', function () {
+    return redirect()->route('contact')->with('success', 'Pesan berhasil dikirim!');
+})->name('contact.submit');
