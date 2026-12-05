@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\Api\UserController;
 
 Route::get('/', function () {
     return view('page.home');
@@ -24,14 +25,13 @@ Route::post('/admin/logout', [App\Http\Controllers\Auth\AdminAuthController::cla
 
 // Group Admin dengan penamaan yang konsisten
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
-    // URL: /admin -> Name: admin.dashboard
     Route::get('/', function () {
         return view('admin.home');
     })->name('dashboard');
 
     Route::get('/projects/pdf', [AdminProjectController::class, 'cetakPdf'])->name('projects.pdf');
-
     Route::resource('projects', AdminProjectController::class);
+    Route::get('/users', [UserController::class, 'index'])->name('users');
 });
 
 Route::post('/contact', function () {

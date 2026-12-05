@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.css">
     <script>
         const API_TOKEN = "{{ session('api_token') }}";
+        console.log('API Token:', API_TOKEN);
     </script>
     <style>
         body {
@@ -83,6 +84,7 @@
         <h5 class="text-center text-white py-3">Admin Menu</h5>
         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
         <a href="{{ route('admin.projects.index')}}">Data Project</a>
+        <a href="{{ route('admin.users') }}">Data Users</a>
     </div>
 
     <!-- Content Area -->
@@ -102,12 +104,12 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 
     <!-- 2. Bootstrap Bundle JS (Sudah termasuk Popper.js agar dropdown berfungsi normal) -->
-    <script src="{{ asset('bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}"></script>
 
     <!-- 3. CDN JS DataTables -->
     <script src="https://cdn.datatables.net/2.3.8/js/dataTables.js"></script>
 
     <!-- Tempat script turunan dari file view lain -->
-    @yield('script')
+    @yield('scripts')
 </body>
 </html>

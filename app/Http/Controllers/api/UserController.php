@@ -14,11 +14,17 @@ class UserController extends Controller
      */
     public function index()
     {
+        return view 
+        ('admin.users');
+    }
+
+    public function getData()
+    {
         $users = User::all();
 
         return response()->json([
             'success' => true,
-            'message' => 'List Data Users',
+            'message' => 'Data user berhasil diambil',
             'data' => $users
         ]);
     }
