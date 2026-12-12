@@ -72,6 +72,7 @@
                             <form action="{{ route('admin.logout') }}" method="POST">
                                 @csrf
                                 <button type="submit" class="dropdown-item">Logout</button>
+                            </form>
                         </li>
                     </ul>
                 </li>
